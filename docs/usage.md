@@ -189,6 +189,7 @@ CI pipeline outputs, exit gate precedence, Python 3.12 syntax, and lexical scope
 Team policy, onion call spreads, and discovery of an unreadable directory are recorded in [the 2026-10-10 exploratory report](exploratory-testing/2026-10-10-gate-policy-onion.md).
 Explicitness calculations, loop-else false positives, and CI report contracts are recorded in [the 2026-10-17 exploratory report](exploratory-testing/2026-10-17-explicitness-design-ci.md).
 Production gates, team policy, and saved JSON reports are covered in [the 2026-11-02 exploratory report](exploratory-testing/2026-11-02-cli-gates.md).
+Package API adoption, nested team policy, and a mixed-tree CI report are covered in [the 2026-12-05 exploratory report](exploratory-testing/2026-12-05-api-policy-ci.md).
 
 ## Suppressions in source
 
