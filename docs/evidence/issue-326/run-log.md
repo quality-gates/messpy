@@ -157,3 +157,28 @@ therefore on the same loop version.
   gate right) — see commit message / PR body
 - Self-analysis: `verify_self_analysis.py` exits 0 (silent on success)
   — `self-analysis.log`; accumulator check clean — `accumulator.log`
+
+## Independent review + landing
+
+Independent reviewer (fresh `pi` session, given only the diff, the
+issue, and this run log): re-ran the full suite (521 OK, skipped=2),
+self-analysis (exit 0), accumulator check (clean), and manual CLI
+checks (3-getter flagged "has 3 methods ... at or under 1", exit 2;
+equal-threshold exit 0). Confirmed `ExcessivePublicCount` /
+`CouplingBetweenObjects` wordings unchanged and gates untouched; no
+stale old-text expectations outside the historical exploratory-testing
+report. Full text: `review.log`.
+
+VERDICT=PASS — recorded before shipping.
+
+Landing (land-the-plane + ship-pr): PR #328
+(`fleet/worktree-messpy-326` → `main`), head `8add3c8`, all CI checks
+pass (Python 3.11–3.14 ubuntu/macos/windows, self-analysis build,
+explicitness conformance). Issue #326 re-read immediately before merge:
+assignees empty, state OPEN — merged. Merge method `merge` (the only
+method allowed by the `main` branch ruleset). Merge commit `67e1779`;
+`gh pr merge` hit a local "main already checked out" git guard, so the
+merge was done via the GitHub API with the gated head SHA. Issue #326
+closed by the PR's "Fixes #326". Local `main` (Code-2 checkout)
+fast-forwarded to `67e1779`, matching `origin/main`. Remote head
+branch deleted.
