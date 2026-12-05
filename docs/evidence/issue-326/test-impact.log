@@ -1,0 +1,44 @@
+tests/test_cli.py:2531:            "Consider redesigning Service to keep the number of fields under 2.",
+tests/test_cli.py:2535:            "TooManyMethods [priority 3] The class Service has 2 non-getter- and setter-methods. "
+tests/test_cli.py:2536:            "Consider refactoring Service to keep number of methods under 1.",
+tests/test_cli.py:2541:            "Consider refactoring Service to keep number of public methods under 1.",
+tests/test_cli.py:2613:            "Consider redesigning Conditional to keep the number of fields under 0.",
+tests/test_cli.py:2617:            "TooManyMethods [priority 3] The class Conditional has 2 non-getter- and setter-methods. "
+tests/test_cli.py:2618:            "Consider refactoring Conditional to keep number of methods under 0.",
+tests/test_cli.py:2623:            "Consider refactoring Conditional to keep number of public methods under 0.",
+tests/test_cli.py:2639:        self.assertNotIn("Conditional has 3 non-getter", report)
+tests/test_cli.py:2670:            "Consider redesigning Counter to keep the number of fields under 1.",
+tests/test_cli.py:2703:            "Consider redesigning Point to keep the number of fields under 6.",
+tests/test_cli.py:2737:            "Consider redesigning Widget to keep the number of fields under 1.",
+tests/test_cli.py:5447:                    "TooManyMethods [priority 3] The class Service has 5 non-getter- and setter-methods. "
+tests/test_cli.py:5448:                    "Consider refactoring Service to keep number of methods under 1.",
+tests/test_cli.py:5453:                    "Consider refactoring Service to keep number of public methods under 1.",
+tests/test_cli.py:5492:            "TooManyMethods [priority 3] The class Service has 2 non-getter- and setter-methods. "
+tests/test_cli.py:5493:            "Consider refactoring Service to keep number of methods under 1.",
+docs/evidence/issue-326/instrument.log:12:4536:            f"to keep the number of fields under {threshold}.",
+docs/evidence/issue-326/instrument.log:13:4569:            f"to keep number of public methods under {threshold}."
+docs/evidence/issue-326/instrument.log:14:4572:        f"The class {class_info.name} has {count} non-getter- and setter-methods. "
+docs/evidence/issue-326/instrument.log:15:4573:        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+docs/evidence/issue-326/instrument.log:39:4536:            f"to keep the number of fields under {threshold}.",
+docs/evidence/issue-326/instrument.log:40:4569:            f"to keep number of public methods under {threshold}."
+docs/evidence/issue-326/instrument.log:41:4573:        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+docs/evidence/issue-326/loop-before.log:1:A rc=2 out=worker.py:1: TooManyMethods [priority 3] The class Worker has 3 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 1.
+docs/evidence/issue-326/loop-before.log:3:FAIL A does NOT call getters non-getters
+docs/evidence/issue-326/loop-before.log:6:B rc=2 out=m26.py:1: TooManyMethods [priority 3] The class Worker has 26 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 25.
+docs/evidence/issue-326/loop-before.log:10:C rc=2 out=f16.py:1: TooManyFields [priority 3] The class Box has 16 fields. Consider redesigning Box to keep the number of fields under 15.
+docs/evidence/issue-326/loop-before.log:13:D rc=2 out=pub.py:1: TooManyPublicMethods [priority 3] The class Box has 2 public methods. Consider refactoring Box to keep number of public methods under 1.
+docs/evidence/issue-326/loop-before.log:16:E rc=2 out=one.py:1: TooManyMethods [priority 3] The class W has 1 non-getter- and setter-methods. Consider refactoring W to keep number of methods under 0.
+docs/evidence/issue-326/issue326-loop.py:19:    check("A does NOT call getters non-getters", "non-getter" not in out)
+docs/evidence/issue-326/run-log.md:31:"non-getter" and with advice allowing 1; B: 26 methods default advice
+docs/evidence/issue-326/run-log.md:49:"3 non-getter- and setter-methods ... under 1"). Determinism: the same
+docs/evidence/issue-326/run-log.md:66:   "non-getter- and setter-methods". Prediction: changing only these
+docs/exploratory-testing/evidence/2026-12-05-api-policy-ci/output.txt:3:bug/worker.py:1: TooManyMethods [priority 3] The class Worker has 3 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 1.
+docs/exploratory-testing/evidence/2026-12-05-api-policy-ci/output.txt:10:bug/twenty_six.py:1: TooManyMethods [priority 3] The class Worker has 26 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 25.
+docs/exploratory-testing/evidence/2026-12-05-api-policy-ci/output.txt:15:bug/fields16.py:1: TooManyFields [priority 3] The class Box has 16 fields. Consider redesigning Box to keep the number of fields under 15.
+docs/exploratory-testing/evidence/2026-12-05-api-policy-ci/output.txt:18:bug/public.py:1: TooManyPublicMethods [priority 3] The class Box has 2 public methods. Consider refactoring Box to keep number of public methods under 1.
+docs/exploratory-testing/2026-12-05-api-policy-ci.md:40:The class Worker has 3 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 1.
+src/messpy/analyzer.py:4536:            f"to keep the number of fields under {threshold}.",
+src/messpy/analyzer.py:4569:            f"to keep number of public methods under {threshold}."
+src/messpy/analyzer.py:4572:        f"The class {class_info.name} has {count} non-getter- and setter-methods. "
+src/messpy/analyzer.py:4573:        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+Binary file src/messpy/__pycache__/analyzer.cpython-312.pyc matches
