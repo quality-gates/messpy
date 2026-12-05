@@ -4533,7 +4533,7 @@ def _too_many_fields_findings(
             class_info,
             rule,
             f"The class {class_info.name} has {count} fields. Consider redesigning {class_info.name} "
-            f"to keep the number of fields under {threshold}.",
+            f"to keep the number of fields at or under {threshold}.",
         )
     ]
 
@@ -4566,11 +4566,11 @@ def _too_many_methods_message(
     if public_only:
         return (
             f"The class {class_info.name} has {count} public methods. Consider refactoring {class_info.name} "
-            f"to keep number of public methods under {threshold}."
+            f"to keep number of public methods at or under {threshold}."
         )
     return (
-        f"The class {class_info.name} has {count} non-getter- and setter-methods. "
-        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+        f"The class {class_info.name} has {count} methods. "
+        f"Consider refactoring {class_info.name} to keep number of methods at or under {threshold}."
     )
 
 

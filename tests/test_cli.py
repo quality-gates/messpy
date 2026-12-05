@@ -2528,17 +2528,17 @@ class CommandAcceptanceTests(unittest.TestCase):
         )
         self.assertIn(
             "TooManyFields [priority 3] The class Service has 3 fields. "
-            "Consider redesigning Service to keep the number of fields under 2.",
+            "Consider redesigning Service to keep the number of fields at or under 2.",
             report,
         )
         self.assertIn(
-            "TooManyMethods [priority 3] The class Service has 2 non-getter- and setter-methods. "
-            "Consider refactoring Service to keep number of methods under 1.",
+            "TooManyMethods [priority 3] The class Service has 2 methods. "
+            "Consider refactoring Service to keep number of methods at or under 1.",
             report,
         )
         self.assertIn(
             "TooManyPublicMethods [priority 3] The class Service has 2 public methods. "
-            "Consider refactoring Service to keep number of public methods under 1.",
+            "Consider refactoring Service to keep number of public methods at or under 1.",
             report,
         )
         self.assertIn(
@@ -2610,17 +2610,17 @@ class CommandAcceptanceTests(unittest.TestCase):
         report = stdout.getvalue()
         self.assertIn(
             "TooManyFields [priority 3] The class Conditional has 4 fields. "
-            "Consider redesigning Conditional to keep the number of fields under 0.",
+            "Consider redesigning Conditional to keep the number of fields at or under 0.",
             report,
         )
         self.assertIn(
-            "TooManyMethods [priority 3] The class Conditional has 2 non-getter- and setter-methods. "
-            "Consider refactoring Conditional to keep number of methods under 0.",
+            "TooManyMethods [priority 3] The class Conditional has 2 methods. "
+            "Consider refactoring Conditional to keep number of methods at or under 0.",
             report,
         )
         self.assertIn(
             "TooManyPublicMethods [priority 3] The class Conditional has 2 public methods. "
-            "Consider refactoring Conditional to keep number of public methods under 0.",
+            "Consider refactoring Conditional to keep number of public methods at or under 0.",
             report,
         )
         self.assertIn(
@@ -2636,7 +2636,7 @@ class CommandAcceptanceTests(unittest.TestCase):
         self.assertNotIn("helper", report)
         self.assertNotIn("inner_field = 5", report)
         self.assertNotIn("Conditional has 5 fields", report)
-        self.assertNotIn("Conditional has 3 non-getter", report)
+        self.assertNotIn("Conditional has 3 methods", report)
 
     def test_too_many_fields_counts_class_body_augmented_assignments(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -2667,7 +2667,7 @@ class CommandAcceptanceTests(unittest.TestCase):
         self.assertEqual("", stderr.getvalue())
         self.assertIn(
             "TooManyFields [priority 3] The class Counter has 2 fields. "
-            "Consider redesigning Counter to keep the number of fields under 1.",
+            "Consider redesigning Counter to keep the number of fields at or under 1.",
             stdout.getvalue(),
         )
 
@@ -2700,7 +2700,7 @@ class CommandAcceptanceTests(unittest.TestCase):
         self.assertEqual("", stderr.getvalue())
         self.assertIn(
             "TooManyFields [priority 3] The class Point has 7 fields. "
-            "Consider redesigning Point to keep the number of fields under 6.",
+            "Consider redesigning Point to keep the number of fields at or under 6.",
             stdout.getvalue(),
         )
 
@@ -2734,7 +2734,7 @@ class CommandAcceptanceTests(unittest.TestCase):
         self.assertEqual("", stderr.getvalue())
         self.assertIn(
             "TooManyFields [priority 3] The class Widget has 2 fields. "
-            "Consider redesigning Widget to keep the number of fields under 1.",
+            "Consider redesigning Widget to keep the number of fields at or under 1.",
             stdout.getvalue(),
         )
 
@@ -5444,13 +5444,13 @@ class CommandAcceptanceTests(unittest.TestCase):
                 self.assertEqual("", stderr.getvalue())
                 report = stdout.getvalue()
                 self.assertIn(
-                    "TooManyMethods [priority 3] The class Service has 5 non-getter- and setter-methods. "
-                    "Consider refactoring Service to keep number of methods under 1.",
+                    "TooManyMethods [priority 3] The class Service has 5 methods. "
+                    "Consider refactoring Service to keep number of methods at or under 1.",
                     report,
                 )
                 self.assertIn(
                     "TooManyPublicMethods [priority 3] The class Service has 5 public methods. "
-                    "Consider refactoring Service to keep number of public methods under 1.",
+                    "Consider refactoring Service to keep number of public methods at or under 1.",
                     report,
                 )
 
@@ -5489,8 +5489,8 @@ class CommandAcceptanceTests(unittest.TestCase):
         self.assertEqual("", stderr.getvalue())
         report = stdout.getvalue()
         self.assertIn(
-            "TooManyMethods [priority 3] The class Service has 2 non-getter- and setter-methods. "
-            "Consider refactoring Service to keep number of methods under 1.",
+            "TooManyMethods [priority 3] The class Service has 2 methods. "
+            "Consider refactoring Service to keep number of methods at or under 1.",
             report,
         )
 
