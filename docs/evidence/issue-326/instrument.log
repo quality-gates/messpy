@@ -1,0 +1,47 @@
+=== gate sites (all three rules) ===
+1028:        if count < maximum:
+3871:        if complexity < threshold:
+3928:        if complexity < threshold:
+4507:    if count < threshold:
+4528:    if count <= threshold:
+4558:    if count <= threshold:
+4589:    if complexity < threshold:
+=== message sites ===
+4078:            f"Consider reducing the number of parameters to less than {threshold}."
+4515:            f"Consider reducing the number of public items to less than {threshold}.",
+4536:            f"to keep the number of fields under {threshold}.",
+4569:            f"to keep number of public methods under {threshold}."
+4572:        f"The class {class_info.name} has {count} non-getter- and setter-methods. "
+4573:        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+=== ExcessivePublicCount gate (must NOT change: flags AT threshold) ===
+4462:        findings.extend(_excessive_public_count_findings(path, class_info, rules))
+4463-        findings.extend(_too_many_fields_findings(path, class_info, rules))
+4464-        findings.extend(_too_many_methods_findings(path, class_info, rules, public_only=False))
+4465-        findings.extend(_too_many_methods_findings(path, class_info, rules, public_only=True))
+4466-        findings.extend(_excessive_class_complexity_findings(path, class_info, rules))
+4467-    return findings
+4468-
+4469-
+4470-def _excessive_class_length_findings(
+--
+4495:def _excessive_public_count_findings(
+4496-    path: Path, class_info: ClassInfo, rules: Sequence[LoadedRule]
+4497-) -> list[Finding]:
+4498-    rule = _rule(rules, EXCESSIVE_PUBLIC_COUNT_RULE_NAME)
+4499-    if rule is None:
+4500-        return []
+4501-    threshold = rule.integer("minimum")
+4502-    count = sum(_is_public(name) for name in class_info.fields) + sum(
+4503-        _is_public(method.name)
+=== CouplingBetweenObjects gate (must NOT change) ===
+202:COUPLING_BETWEEN_OBJECTS_RULE_NAME = "CouplingBetweenObjects"
+1036:                f"Consider to reduce the number of dependencies under {maximum}.",
+4536:            f"to keep the number of fields under {threshold}.",
+4569:            f"to keep number of public methods under {threshold}."
+4573:        f"Consider refactoring {class_info.name} to keep number of methods under {threshold}."
+=== docs catalogue wording ===
+25:| `codesize` | `TooManyFields` | 3 | `maxfields=15` | Flags classes with more than `maxfields` statically declared or assigned fields. |
+26:| `codesize` | `TooManyMethods` | 3 | `maxmethods=25`, `ignorepattern=(^(set\|get\|is\|has\|with))i` | Flags classes with more than `maxmethods` concrete methods after `ignorepattern` exclusions (default skips common getter/setter-style names). |
+27:| `codesize` | `TooManyPublicMethods` | 3 | `maxmethods=10`, `ignorepattern=(^(set\|get\|is\|has\|with))i` | Flags classes with more than `maxmethods` public concrete methods after `ignorepattern`. |
+67:- **`python`** — Recommended low-noise default for ordinary projects. `CyclomaticComplexity`, `NPathComplexity`, `ExcessiveMethodLength`, `ExcessiveClassLength`, `ExcessiveParameterList`, `ExcessivePublicCount`, `TooManyFields`, `TooManyMethods`, `TooManyPublicMethods`, `ExcessiveClassComplexity`, `ShortClassName`, `LongClassName`, `LongVariable` (maximum=35), `ShortMethodName`, `ConstantNamingConventions`, `BooleanGetMethodName`, `UnusedPrivateField`, `UnusedLocalVariable`, `UnusedPrivateMethod`, `IfStatementAssignment`, `DuplicatedArrayKey`, `DevelopmentCodeFragment`, `EmptyCatchBlock`, `CouplingBetweenObjects`, `GlobalVariable`, `LackOfCohesionOfMethods`, `CamelCaseClassName`, `CamelCaseMethodName`, `CamelCasePropertyName`, `CamelCaseParameterName`, `CamelCaseVariableName`
+70:- **`codesize`** — How big and branchy callables and classes have become. `CyclomaticComplexity`, `NPathComplexity`, `ExcessiveMethodLength`, `ExcessiveClassLength`, `ExcessiveParameterList`, `ExcessivePublicCount`, `TooManyFields`, `TooManyMethods`, `TooManyPublicMethods`, `ExcessiveClassComplexity`

@@ -1,0 +1,131 @@
+===== bug: TooManyMethods message =====
+----- bug-getters -----
+bug/worker.py:1: TooManyMethods [priority 3] The class Worker has 3 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 1.
+exit=2
+----- bug-one -----
+exit=0
+----- bug-25 -----
+exit=0
+----- bug-26 -----
+bug/twenty_six.py:1: TooManyMethods [priority 3] The class Worker has 26 non-getter- and setter-methods. Consider refactoring Worker to keep number of methods under 25.
+exit=2
+----- bug-fields15 -----
+exit=0
+----- bug-fields16 -----
+bug/fields16.py:1: TooManyFields [priority 3] The class Box has 16 fields. Consider redesigning Box to keep the number of fields under 15.
+exit=2
+----- bug-public -----
+bug/public.py:1: TooManyPublicMethods [priority 3] The class Box has 2 public methods. Consider refactoring Box to keep number of public methods under 1.
+exit=2
+===== J1 package API =====
+FINDINGS 2 ERRORS 1
+billing.py 8 DevelopmentCodeFragment True
+billing.py 13 LongVariable False
+ERR broken.py Could not parse: (' was never closed
+----- cli -----
+service/app/billing.py:13: LongVariable [priority 3] Avoid excessively long variable names like customer_account_identifier_value_for_invoice. Configured maximum length is 35.
+service/app/broken.py:1: ProcessingError Could not parse: (' was never closed
+exit=1
+===== J2 nested policy =====
+----- direct -----
+src/four.py:1: ExcessiveMethodLength [priority 2] The function sample() has 4 lines of code. Current threshold is set to 3. Avoid really long methods.
+exit=2
+----- wrapper -----
+src/four.py:1: ExcessiveMethodLength [priority 2] The function sample() has 4 lines of code. Current threshold is set to 3. Avoid really long methods.
+exit=2
+----- priority-only -----
+src/long.py:1: ExcessiveMethodLength [priority 1] The function long_sample() has 61 lines of code. Current threshold is set to 50. Avoid really long methods.
+exit=2
+----- typo -----
+Error: Unknown ruleset 'policy/missing.xml'.
+exit=1
+sentinel:
+{"sentinel": true}
+
+===== J3 mixed tree =====
+----- ordinary -----
+project/src/app.py:1: DevelopmentCodeFragment [priority 2] Development-only marker found in production source.
+project/src/broken.py:1: ProcessingError Could not parse: (' was never closed
+project/unreadable:1: ProcessingError Could not process: [Errno 13] Permission denied
+exit=1
+----- corrected -----
+exit=0
+===== extra report checks =====
+----- github-escape -----
+::warning file=a%25b%2Cc%3Ad.py,line=1,col=1,title=DevelopmentCodeFragment [priority 2]::Development-only marker found in production source. (context: module)
+::warning file=checkout-a/pkg/ok.py,line=1,col=1,title=DevelopmentCodeFragment [priority 2]::Development-only marker found in production source. (context: module)
+::warning file=checkout-b/pkg/ok.py,line=1,col=1,title=DevelopmentCodeFragment [priority 2]::Development-only marker found in production source. (context: module)
+::warning file=fish & chips.py,line=1,col=1,title=DevelopmentCodeFragment [priority 2]::Development-only marker found in production source. (context: module)
+::error file=checkout-a/pkg/broken.py,line=1,col=1,title=ProcessingError::Could not parse: (' was never closed
+::error file=checkout-b/pkg/broken.py,line=1,col=1,title=ProcessingError::Could not parse: (' was never closed
+::error file=m_broken.py,line=1,col=1,title=ProcessingError::Could not parse: (' was never closed
+exit=1
+----- comma-path -----
+Error: Input path does not exist
+exit=1
+----- html -----
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>messpy report</title></head><body>
+<h1>messpy report</h1>
+<table><tr><th>Path</th><th>Line</th><th>Rule</th><th>Priority</th><th>Message</th><th>Context</th><th>State</th></tr>
+<tr><td>fish &amp; chips.py</td><td>1</td><td>DevelopmentCodeFragment</td><td>2</td><td>Development-only marker found in production source.</td><td>module</td><td></td></tr>
+</table>
+</body></html>
+exit=2
+----- parent-tests -----
+exit=0
+----- checkstyle -----
+<checkstyle tool="messpy" version="0.1.25">
+  <file name="a%b,c:d.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="checkout-a/pkg/ok.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="checkout-b/pkg/ok.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="fish &amp; chips.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="parent/tests/service/app.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="tests/app.py">
+    <error line="1" column="1" severity="error" message="Development-only marker found in production source." source="messpy.DevelopmentCodeFragment" context="module" priority="2" suppressed="false" />
+  </file>
+  <file name="checkout-a/pkg/broken.py">
+    <error line="1" column="1" severity="error" message="Could not parse: (&#x27; was never closed" source="messpy.ProcessingError" context="" priority="1" suppressed="false" />
+  </file>
+  <file name="checkout-b/pkg/broken.py">
+    <error line="1" column="1" severity="error" message="Could not parse: (&#x27; was never closed" source="messpy.ProcessingError" context="" priority="1" suppressed="false" />
+  </file>
+  <file name="m_broken.py">
+    <error line="1" column="1" severity="error" message="Could not parse: (&#x27; was never closed" source="messpy.ProcessingError" context="" priority="1" suppressed="false" />
+  </file>
+</checkstyle>
+exit=1
+----- named-tests -----
+exit=0
+left_exit=1
+right_exit=1
+gitlab fingerprints equal True
+gitlab paths ['pkg/broken.py', 'pkg/ok.py'] ['pkg/broken.py', 'pkg/ok.py']
+===== policy notes =====
+----- fanout -----
+src/fan.py:1: ExcessiveMethodLength [priority 3] The function branched() has 4 lines of code. Current threshold is set to 3. Avoid really long methods.
+src/fan.py:1: ExcessiveParameterList [priority 3] The function branched has 4 parameters. Consider reducing the number of parameters to less than 3.
+exit=2
+----- exclude-on-ref -----
+Error: Unknown loaded rule 'DevelopmentCodeFragment'.
+exit=1
+----- later-file -----
+Error: Unknown loaded rule 'DevelopmentCodeFragment'.
+exit=1
+----- later-exclude -----
+src/todo.py:1: DevelopmentCodeFragment [priority 2] Development-only marker found in production source.
+exit=2
+----- ignore-tests from inside the tests directory -----
+app.py:1: DevelopmentCodeFragment [priority 2] Development-only marker found in production source.
+from_inside_exit=2
+===== replay complete =====

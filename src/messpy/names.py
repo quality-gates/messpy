@@ -47,13 +47,16 @@ class Names:
     _parents: dict[int, ast.AST]
     _records: dict[int, _ScopeRecord]
     _masks: dict[int, frozenset[str]]
+    _body_nodes: frozenset[int]
 
     @classmethod
     def build(cls, tree: ast.Module, *, module: tuple[str, ...] | None, path: Path) -> Names:
         package = _package(module, path)
         parents = parent_map(tree)
-        records = {id(scope): _record(package, scope) for scope in _scopes(tree)}
-        return cls(tree, package, parents, records, comprehension_masks(tree))
+        scopes = _scopes(tree)
+        records = {id(scope): _record(package, scope) for scope in scopes}
+        body_nodes = frozenset(id(node) for scope in scopes[1:] for node in _statements(scope))
+        return cls(tree, package, parents, records, comprehension_masks(tree), body_nodes)
 
     def qualified(self, node: ast.expr, *, scope: ast.AST | None = None) -> str:
         return _qualified(self, node, scope)
@@ -81,11 +84,11 @@ def _qualified(names: Names, node: ast.expr, scope: ast.AST | None) -> str:
     if not dotted:
         return ""
     root, separator, member = dotted.partition(".")
-    record, bound = _resolved_record(names, root, _scopes_for(names, node, scope))
-    binding = record.imports.get(root) if bound else None
+    resolved = _resolved_record(names, root, _scopes_for(names, node, scope))
+    binding = resolved.record.imports.get(root) if resolved.bound else None
     if binding is not None:
         return f"{binding.canonical}{separator}{member}"
-    if bound:
+    if resolved.bound:
         return ""
     return f"builtins.{root}{separator}{member}"
 
@@ -96,8 +99,8 @@ def _imported(names: Names, node: ast.expr, scope: ast.AST | None) -> tuple[str,
     root = _root_node(node)
     if not isinstance(root, ast.Name):
         return None
-    record, bound = _resolved_record(names, root.id, _scopes_for(names, node, scope))
-    binding = record.imports.get(root.id) if bound else None
+    resolved = _resolved_record(names, root.id, _scopes_for(names, node, scope))
+    binding = resolved.record.imports.get(root.id) if resolved.bound else None
     if binding is None:
         return None
     return binding.canonical, binding.symbol
@@ -117,17 +120,34 @@ def _module_of(package: tuple[str, ...] | None, node: ast.ImportFrom) -> str:
     return ".".join(kept)
 
 
-def _resolved_record(names: Names, name: str, scopes: list[ast.AST]) -> tuple[_ScopeRecord, bool]:
-    for scope in scopes[:-1]:
-        record = names._records[id(scope)]
-        if name in record.global_names:
-            break
-        if name in record.nonlocal_names:
-            continue
-        if name in record.bound:
-            return record, True
-    module = names._records[id(scopes[-1])]
-    return module, name in module.bound
+@dataclass(frozen=True)
+class _ResolvedName:
+    record: _ScopeRecord
+    bound: bool
+
+
+@dataclass(frozen=True)
+class _NameLookup:
+    name: str
+    scopes: tuple[ast.AST, ...]
+    position: int = 0
+
+    def advance(self, names: Names) -> _NameLookup | _ResolvedName:
+        record = names._records[id(self.scopes[self.position])]
+        if self.position == len(self.scopes) - 1:
+            return _ResolvedName(record, self.name in record.bound)
+        if self.name in record.global_names:
+            return _NameLookup(self.name, self.scopes, len(self.scopes) - 1)
+        if self.name not in record.nonlocal_names and self.name in record.bound:
+            return _ResolvedName(record, True)
+        return _NameLookup(self.name, self.scopes, self.position + 1)
+
+
+def _resolved_record(names: Names, name: str, scopes: list[ast.AST]) -> _ResolvedName:
+    lookup = _NameLookup(name, tuple(scopes))
+    while isinstance(lookup, _NameLookup):
+        lookup = lookup.advance(names)
+    return lookup
 
 
 def _scopes_for(names: Names, node: ast.AST, scope: ast.AST | None) -> list[ast.AST]:
@@ -141,18 +161,19 @@ def _scopes_for_node(names: Names, node: ast.AST) -> list[ast.AST]:
     current = node
     while id(current) in names._parents:
         parent = names._parents[id(current)]
-        scopes = _with_parent_scope(scopes, current, parent, names._parents)
+        scopes = _with_parent_scope(scopes, current, parent, names._parents, names._body_nodes)
         current = parent
     scopes.append(names._tree)
     return scopes
 
 
 def _with_parent_scope(
-    scopes: list[ast.AST], node: ast.AST, parent: ast.AST, parents: dict[int, ast.AST]
+    scopes: list[ast.AST], node: ast.AST, parent: ast.AST, parents: dict[int, ast.AST],
+    body_nodes: frozenset[int],
 ) -> list[ast.AST]:
-    if isinstance(parent, _FUNCTION) and _in_body(node, parent, parents):
+    if isinstance(parent, _FUNCTION) and id(node) in body_nodes:
         return [*scopes, parent]
-    if not isinstance(parent, ast.ClassDef) or not _in_body(node, parent, parents):
+    if not isinstance(parent, ast.ClassDef) or id(node) not in body_nodes:
         return scopes
     if _function_covers(scopes, parent, parents):
         return scopes
@@ -174,13 +195,6 @@ def _chain_from(names: Names, scope: ast.AST) -> list[ast.AST]:
 
 def _function_covers(scopes: list[ast.AST], class_node: ast.ClassDef, parents: dict[int, ast.AST]) -> bool:
     return any(isinstance(scope, _FUNCTION) and _contains(scope, class_node, parents) for scope in scopes)
-
-
-def _in_body(node: ast.AST, scope: ast.AST, parents: dict[int, ast.AST]) -> bool:
-    body = scope.body
-    if isinstance(scope, ast.Lambda):
-        return node is body or _contains(node, body, parents)
-    return any(node is statement or _contains(node, statement, parents) for statement in body)
 
 
 def _contains(node: ast.AST, root: ast.AST, parents: dict[int, ast.AST]) -> bool:

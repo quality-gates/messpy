@@ -1,0 +1,22 @@
+A rc=2 out=worker.py:1: TooManyMethods [priority 3] The class Worker has 3 methods. Consider refactoring Worker to keep number of methods at or under 1.
+PASS A flagged exit2
+PASS A does NOT call getters non-getters
+PASS A advice allows 1 (no bare 'under 1')
+PASS A advice states threshold allowed
+B rc=2 out=m26.py:1: TooManyMethods [priority 3] The class Worker has 26 methods. Consider refactoring Worker to keep number of methods at or under 25.
+PASS B flagged exit2
+PASS B advice allows 25 (no bare 'under 25')
+PASS B advice states 25 allowed
+C rc=2 out=f16.py:1: TooManyFields [priority 3] The class Box has 16 fields. Consider redesigning Box to keep the number of fields at or under 15.
+PASS C flagged exit2
+PASS C no bare 'under 15', states 15 allowed
+D rc=2 out=pub.py:1: TooManyPublicMethods [priority 3] The class Box has 2 public methods. Consider refactoring Box to keep number of public methods at or under 1.
+PASS D flagged exit2
+PASS D no bare 'under 1', states 1 allowed
+E rc=2 out=one.py:1: TooManyMethods [priority 3] The class W has 1 methods. Consider refactoring W to keep number of methods at or under 0.
+PASS E flagged, no bare 'under 0'
+F rc=0
+PASS F equal threshold clean exit0
+PASS F 25 default clean exit0
+PASS F 15 fields clean exit0
+VERDICT=PASS

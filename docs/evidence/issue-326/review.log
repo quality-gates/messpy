@@ -1,0 +1,15 @@
+Review for #326:
+
+**Diff (git diff origin/main..HEAD):** Only `src/messpy/analyzer.py` message strings changed — `_too_many_fields_findings` and both branches of `_too_many_methods_message`: `"under {threshold}"` → `"at or under {threshold}"` and `"non-getter- and setter-methods"` → `"methods"`. No gate/counting/priority changes (`count <= threshold` early-return untouched). `tests/test_cli.py` updated correspondingly (12 `"at or under"` expectations, including threshold-0 cases, plus `assertNotIn("Conditional has 3 methods")` which still asserts the counted total is 2).
+
+**Out-of-scope verified unchanged:** `ExcessivePublicCount` (`analyzer.py:4507` `if count < threshold: return []`, flags at threshold) still says `"less than {threshold}"` and its tests still expect `"less than 5/1"`. `CouplingBetweenObjects` (`analyzer.py:1028` `if count < maximum: continue`, flags at maximum) still says `"under {maximum}"`. Diff contains neither rule.
+
+**Verification run by me:**
+- `.venv/bin/python -m unittest discover -s tests` → `Ran 521 tests OK (skipped=2)`
+- `.venv/bin/python scripts/verify_self_analysis.py .venv/bin/messpy` → exit 0 (silent)
+- `.venv/bin/python scripts/check_accumulator_copies.py` → `No known accumulator-copy regressions found.` exit 0
+- Manual CLI: 3-getter class, `maxmethods=1`, empty `ignorepattern` → exit 2, `has 3 methods`, `"at or under 1"`, no `"non-getter"`, no bare `"under 1"`; 1-getter equal-threshold → exit 0, no finding.
+
+**Stale text search:** `non-getter` / old `"keep ... under"` phrases occur only in the excluded historical exploratory-testing report (`docs/exploratory-testing/2026-12-05-api-policy-ci.md` + its `output.txt`) and in `docs/evidence/issue-326/` before/instrument logs quoting the defect. No test, `docs/rules.md` (still correctly `"more than"`), `scripts/generate_rule_docs.py`, or ruleset fixture (`tests/fixtures/…`) retains the old wording.
+
+VERDICT=PASS — Fix correctly rewrites only the three messages to allow the threshold, all gates and out-of-scope wordings untouched, with full suite, self-analysis, accumulator, and manual CLI checks passing.
